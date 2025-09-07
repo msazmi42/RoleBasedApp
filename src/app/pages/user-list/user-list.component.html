@@ -1,0 +1,44 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between">
+        <h4 class="mb-3">User List</h4>
+        <button class="mb-3 btn btn-primary" (click)="signal()">Signal</button>
+        <button class="mb-3 btn btn-primary" (click)="logOut()">Logout</button>
+        
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>IsActive</th>
+                    <th>DateCreated</th>
+                    <th *ngIf="userData.Role=='Admin'">Action</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr *ngFor="let u of user">
+                    <td>{{u.id}}</td>
+                    <td>{{u.name}}</td>
+                    <td>{{u.email}}</td>
+                    <td>{{u.role}}</td>
+                    <td>{{u.isActive}}</td>
+                    <td>{{u.dateCreated | date}}</td>
+                    <td *ngIf="userData.Role=='Admin'">
+                        <button class="btn btn-danger" (click)="deleteUser(u.id)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+    <!-- <cdk-virtual-scroll-viewport itemSize="60" class="viewport">
+  <div *cdkVirtualFor="let u of items;" class="user-item">
+    {{ u }}
+  </div>
+</cdk-virtual-scroll-viewport> -->
+
+</div>
